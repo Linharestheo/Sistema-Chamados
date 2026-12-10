@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento - Sistema de Chamados</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body hidden>
+
+  <header class="topo">
+    <h1>Atendimento de Chamados</h1>
+    <div class="usuario">
+      <span id="usuario-email">Carregando...</span>
+      <button type="button" id="btn-sair" class="btn btn-secundario btn-pequeno">Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Todos os chamados</h2>
+      <p id="mensagem" class="mensagem" hidden></p>
+
+      <div id="filtros" class="filtros">
+        <button type="button" class="btn btn-secundario btn-pequeno ativo" data-filtro="todos">Todos</button>
+        <button type="button" class="btn btn-secundario btn-pequeno" data-filtro="pendentes">Pendentes</button>
+        <button type="button" class="btn btn-secundario btn-pequeno" data-filtro="aberto">Abertos</button>
+        <button type="button" class="btn btn-secundario btn-pequeno" data-filtro="em_andamento">Em andamento</button>
+        <button type="button" class="btn btn-secundario btn-pequeno" data-filtro="resolvido">Resolvidos</button>
+        <button type="button" class="btn btn-secundario btn-pequeno" data-filtro="fechado">Fechados</button>
+      </div>
+
+      <p id="contador" class="dica">Carregando...</p>
+
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nº</th>
+              <th>Chamado</th>
+              <th>Categoria</th>
+              <th>Setor</th>
+              <th>Prioridade</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista-chamados"></tbody>
+        </table>
+      </div>
+
+      <p id="vazio" class="vazio" hidden>Nenhum chamado neste filtro.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-principal">
+      Sistema de Chamados &middot; Desenvolvido por <strong>Theo Linhares</strong>
+    </p>
+    <p class="rodape-copy">
+      &copy; <span id="ano-atual">2026</span> Todos os direitos reservados.
+    </p>
+  </footer>
+
+  <!-- Janela de comentários (mesma do painel) -->
+  <div id="janela-comentarios" hidden>
+    <div class="card caixa-comentarios">
+      <h2 id="titulo-comentarios"></h2>
+      <p id="descricao-comentarios"></p>
+
+      <ul id="lista-comentarios"></ul>
+      <p id="aviso-comentario" class="dica"></p>
+
+      <form id="form-comentario">
+        <div class="campo">
+          <label for="texto-comentario">Novo comentário</label>
+          <textarea id="texto-comentario" maxlength="500" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primario btn-bloco">Comentar</button>
+        <button type="button" id="btn-fechar" class="btn btn-secundario btn-bloco">Fechar</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/atendimento.js"></script>
+
+</body>
+
+</html>

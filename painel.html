@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel - Sistema de Chamados</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <header class="topo">
+    <h1>Sistema de Chamados</h1>
+    <div class="usuario">
+      <span id="usuario-email">Carregando...</span>
+      <button type="button" id="btn-sair" class="btn btn-secundario btn-pequeno">Sair</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2 id="titulo-form">Abrir novo chamado</h2>
+      <p id="mensagem-form" class="mensagem" hidden></p>
+
+      <form id="form-chamado">
+        <input type="hidden" id="chamado-id" autocomplete="off">
+
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input type="text" autocomplete="off" id="titulo" maxlength="120" placeholder="Ex.: Computador não liga" required>
+        </div>
+
+        <div class="campo">
+          <label for="descricao">Descrição</label>
+          <textarea id="descricao" placeholder="Explique o que está acontecendo" required></textarea>
+        </div>
+
+        <div class="linha-campos">
+          <div class="campo">
+            <label for="categoria">Categoria</label>
+            <select id="categoria" required>
+              <option value="">Carregando...</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="setor">Setor</label>
+            <select id="setor" required>
+              <option value="">Carregando...</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="prioridade">Prioridade</label>
+            <select id="prioridade">
+              <option value="baixa">Baixa</option>
+              <option value="media" selected>Média</option>
+              <option value="alta">Alta</option>
+              <option value="urgente">Urgente</option>
+            </select>
+          </div>
+
+        </div>
+
+
+        <div class="campo" id="campo-status" hidden>
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="aberto">Aberto</option>
+            <option value="em_andamento">Em andamento</option>
+            <option value="resolvido">Resolvido</option>
+            <option value="fechado">Fechado</option>
+          </select>
+        </div>
+
+        <button type="submit" id="btn-salvar" class="btn btn-primario btn-bloco">Abrir chamado</button>
+        <button type="button" id="btn-cancelar" class="btn btn-secundario btn-bloco" hidden>Cancelar edição</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Chamados cadastrados</h2>
+      <p id="contador" class="dica">Carregando...</p>
+
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nº</th>
+              <th>Chamado</th>
+              <th>Categoria</th>
+              <th>Setor</th>
+              <th>Prioridade</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="lista-chamados">
+          </tbody>
+        </table>
+      </div>
+
+      <p id="vazio" class="vazio" hidden>Nenhum chamado cadastrado. Use o formulário para abrir o primeiro.</p>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p class="rodape-principal">
+      Sistema de Chamados &middot; Desenvolvido por <strong>Theo Linhares</strong>
+    </p>
+    <p class="rodape-copy">
+      &copy; <span id="ano-atual">2026</span> Todos os direitos reservados.
+    </p>
+  </footer>
+
+  <div id="janela-comentarios" hidden>
+    <div class="card caixa-comentarios">
+      <h2 id="titulo-comentarios"></h2>
+      <p id="descricao-comentarios"></p>
+
+      <ul id="lista-comentarios"></ul>
+      <p id="aviso-comentario" class="dica"></p>
+
+      <form id="form-comentario">
+        <div class="campo">
+          <label for="texto-comentario">Novo comentário</label>
+          <textarea id="texto-comentario" maxlength="500" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primario btn-bloco">Comentar</button>
+        <button type="button" id="btn-fechar" class="btn btn-secundario btn-bloco">Fechar</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/painel.js"></script>
+
+</body>
+
+</html>
